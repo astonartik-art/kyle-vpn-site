@@ -12,10 +12,44 @@
 <main class="wrap">
 <div class="heading"><div><div class="eyebrow">KYLE VPN · ACCOUNT</div><h1>Личный кабинет</h1><p class="sub">Подписка, подключение и управление доступом — в одном месте.</p></div><span class="status">Защищённый вход готовится</span></div>
 <div class="layout">
-<section class="panel signin"><div class="symbol">⌁</div><div class="eyebrow">Вход в аккаунт</div><h2 style="font-size:25px;margin:8px 0">Продолжить через Telegram</h2><p>Войди через официальный Telegram-аккаунт, чтобы увидеть свою подписку, срок действия и персональную ссылку для Happ.</p><a class="btn" href="https://t.me/KylesVPNBot">Открыть KYLE VPN в Telegram ↗</a><div class="note">Сейчас на сайте подготовлен интерфейс кабинета. Серверная авторизация Telegram и безопасная связь с базой подписок ещё не подключены. Мы не запрашиваем пароль или код Telegram на этой странице.</div></section>
-<section class="panel"><div class="eyebrow">ТВОЙ АККАУНТ</div><h2 style="margin-top:8px">Что появится после входа</h2><div class="list"><div class="item"><span>Telegram ID</span><strong>Будет загружен после авторизации</strong></div><div class="item"><span>Статус подписки</span><strong>Проверка в базе KYLE VPN</strong></div><div class="item"><span>Тариф и срок</span><strong>Актуальные данные аккаунта</strong></div><div class="item"><span>Подключение Happ</span><strong>Персональная ссылка</strong></div></div></section>
+<section class="panel signin"><div class="symbol">⌁</div><div class="eyebrow">Вход в аккаунт</div><h2 style="font-size:25px;margin:8px 0">Продолжить через Telegram</h2><p>Войди через официальный Telegram-аккаунт, чтобы увидеть свою подписку, срок действия и персональную ссылку для Happ.</p><div id="telegram-login"><script async src="https://telegram.org/js/telegram-widget.js?22" data-telegram-login="KylesVPNBot" data-size="large" data-radius="10" data-onauth="onTelegramAuth(user)" data-request-access="write"></script></div><div id="auth-message" class="note" role="status">Вход защищён проверкой подписи Telegram. Не вводи на сайте пароль или код из SMS.</div><div id="account-actions" style="display:none;margin-top:12px"><button class="btn secondary" id="logout" type="button">Выйти из аккаунта</button></div></section>
+<section class="panel"><div class="eyebrow">ТВОЙ АККАУНТ</div><h2 style="margin-top:8px">Что появится после входа</h2><div class="list"><div class="item"><span>Telegram ID</span><strong id="user-id">Ожидает входа</strong></div><div class="item"><span>Аккаунт</span><strong id="user-name">Не авторизован</strong></div><div class="item"><span>Статус подписки</span><strong>Подключение базы — следующий этап</strong></div><div class="item"><span>Тариф и срок</span><strong>Будут загружены после интеграции</strong></div><div class="item"><span>Подключение Happ</span><strong>Персональная ссылка — после интеграции</strong></div></div></section>
 <div class="panel wide"><div class="eyebrow">ВОЗМОЖНОСТИ КАБИНЕТА</div><h2 style="font-size:20px;margin:8px 0">Всё под контролем</h2><div class="tiles"><div class="tile"><b>01</b><span>Статус и срок подписки</span></div><div class="tile"><b>02</b><span>Ссылка для подключения</span></div><div class="tile"><b>03</b><span>Промокоды и поддержка</span></div></div></div>
 </div>
 <section style="margin-top:28px"><div class="eyebrow">КАК ЭТО БУДЕТ РАБОТАТЬ</div><div class="steps"><article class="step"><b>ШАГ 01</b><strong>Авторизация Telegram</strong><p>Сервер проверяет подпись Telegram и подтверждает личность пользователя.</p></article><article class="step"><b>ШАГ 02</b><strong>Загрузка подписки</strong><p>Кабинет получает только данные, принадлежащие этому Telegram ID.</p></article><article class="step"><b>ШАГ 03</b><strong>Управление доступом</strong><p>Пользователь открывает персональную конфигурацию и управляет подпиской.</p></article></div></section>
 </main><footer><div class="wrap foot"><span>© 2026 KYLE VPN</span><span>Безопасность аккаунта — приоритет</span><a href="https://t.me/KylesVPNBot">Поддержка в Telegram ↗</a></div></footer>
+<script>
+async function onTelegramAuth(user) {
+  const message = document.getElementById("auth-message");
+  message.textContent = "Проверяем подпись Telegram…";
+  try {
+    const response = await fetch("/api/auth/telegram", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(user)
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Ошибка авторизации");
+    await loadAccount();
+  } catch (error) {
+    message.textContent = error.message || "Не удалось выполнить вход. Попробуй ещё раз.";
+  }
+}
+async function loadAccount() {
+  const response = await fetch("/api/auth/session", { credentials: "same-origin" });
+  if (!response.ok) return;
+  const result = await response.json();
+  if (!result.authenticated) return;
+  document.getElementById("telegram-login").style.display = "none";
+  document.getElementById("account-actions").style.display = "block";
+  document.getElementById("user-id").textContent = result.user.id;
+  document.getElementById("user-name").textContent = result.user.first_name || (result.user.username ? "@" + result.user.username : "Пользователь Telegram");
+  document.getElementById("auth-message").textContent = "Ты вошёл через Telegram. Данные подписки подключим следующим этапом.";
+}
+document.getElementById("logout").addEventListener("click", async () => {
+  await fetch("/api/auth/logout", { method: "POST" });
+  location.reload();
+});
+loadAccount();
+</script>
 </body></html>
