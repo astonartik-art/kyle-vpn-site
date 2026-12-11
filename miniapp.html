@@ -18,7 +18,7 @@ h1{font-size:28px;line-height:1.12;letter-spacing:-.045em;margin:4px 0 7px}.mute
 .page{display:none}.page.active{display:block;animation:appear .2s ease}@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 .tariff{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border:1px solid var(--line);border-radius:14px;margin-top:9px;background:#ffffff05}.tariff b{display:block;font-size:13px}.tariff small{color:var(--muted);font-size:10px}.price{font-weight:900;color:var(--cyan);white-space:nowrap}.tag{font-size:9px;color:var(--green);border:1px solid #73e0b044;border-radius:20px;padding:3px 7px;margin-left:5px}
 .balance{font-size:34px;font-weight:950;letter-spacing:-.06em}.balance small{font-size:14px;color:var(--muted)}.progress{height:8px;background:#ffffff12;border-radius:20px;overflow:hidden;margin:12px 0 7px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#398eff,#64dfff);border-radius:20px}
-.wheel-wrap{display:grid;place-items:center;padding:15px 0}.wheel{width:min(270px,75vw);aspect-ratio:1;border-radius:50%;border:8px solid #1c3e68;box-shadow:0 0 0 4px #0a1424,0 0 35px #298eff35;position:relative;background:conic-gradient(#2f82e8 0 60deg,#142c50 60deg 120deg,#38a8cc 120deg 180deg,#193c69 180deg 240deg,#286ac0 240deg 300deg,#142c50 300deg 360deg);transition:transform 4.5s cubic-bezier(.12,.75,.08,1)}.wheel:after{content:"K";position:absolute;inset:38%;border-radius:50%;background:linear-gradient(145deg,#e1f6ff,#438fff);display:grid;place-items:center;color:#07172c;font-weight:1000;font-size:25px;border:5px solid #0a1a31;box-shadow:0 0 20px #0008}.pointer{width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:24px solid #e6f8ff;filter:drop-shadow(0 3px 5px #0009);margin-bottom:-7px;z-index:2}.wheel-note{font-size:11px;color:var(--muted);text-align:center;max-width:330px}
+.wheel-wrap{display:grid;place-items:center;padding:15px 0}.wheel{width:min(270px,75vw);aspect-ratio:1;border-radius:50%;border:8px solid #1c3e68;box-shadow:0 0 0 4px #0a1424,0 0 35px #298eff35;position:relative;background:conic-gradient(#2f82e8 0 126deg,#142c50 126deg 234deg,#38a8cc 234deg 306deg,#193c69 306deg 342deg,#286ac0 342deg 356.4deg,#142c50 356.4deg 360deg);transition:transform 4.5s cubic-bezier(.12,.75,.08,1)}.wheel:after{content:"K";position:absolute;inset:38%;border-radius:50%;background:linear-gradient(145deg,#e1f6ff,#438fff);display:grid;place-items:center;color:#07172c;font-weight:1000;font-size:25px;border:5px solid #0a1a31;box-shadow:0 0 20px #0008}.pointer{width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:24px solid #e6f8ff;filter:drop-shadow(0 3px 5px #0009);margin-bottom:-7px;z-index:2}.wheel-note{font-size:11px;color:var(--muted);text-align:center;max-width:330px}
 .notice{padding:12px 13px;border:1px solid #3c5a7c;background:#15243a;border-radius:13px;color:#c5d8f1;font-size:11px;margin-top:12px}.notice.error{border-color:#884556;color:#ffc4ce;background:#3a1c29}
 .login{min-height:55vh;display:grid;place-items:center;text-align:center}.login .card{max-width:440px;padding:26px}.login .mark{margin:0 auto 15px;width:52px;height:52px;font-size:26px}.login p{color:var(--muted);font-size:12px}.bottom{position:fixed;z-index:10;bottom:0;left:0;right:0;padding:9px 10px calc(9px + var(--safe-bottom));background:#091222ed;backdrop-filter:blur(18px);border-top:1px solid #ffffff12}.nav{width:min(720px,100%);margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.nav button{background:none;border:0;border-radius:12px;color:#8294b1;font-size:9px;font-weight:750;padding:7px 2px;display:grid;justify-items:center;gap:3px;cursor:pointer}.nav button span{font-size:18px;line-height:1.1}.nav button.active{background:#2c83ed20;color:#8fd3ff}
 .spinner{width:18px;height:18px;border:2px solid #ffffff30;border-top-color:var(--cyan);border-radius:50%;display:inline-block;animation:spin .7s linear infinite;vertical-align:middle}@keyframes spin{to{transform:rotate(360deg)}}.hide{display:none!important}
@@ -63,7 +63,7 @@ h1{font-size:28px;line-height:1.12;letter-spacing:-.045em;margin:4px 0 7px}.mute
    <div class="welcome"><div class="eyebrow">ТВОИ БОНУСЫ</div><h1>Бонусный счёт</h1><p>Копи рубли и используй их для оплаты подписки.</p></div>
    <div class="card"><div class="eyebrow">ДОСТУПНО</div><div class="balance" id="bonusBalance">— <small>₽</small></div><p class="muted">Баланс загрузится из базы тестового бота.</p></div>
    <button class="feature" data-go="referral"><span class="ico">♧</span><span class="copy"><b>Пригласи друга</b><small>+10 ₽ за нового активированного пользователя</small></span><span class="arrow">›</span></button>
-   <div class="notice">История начислений, списаний и покупки тарифов появится после подключения API.</div>
+   <div class="section-head"><h3>Последние операции</h3></div><div id="transactionHistory" class="muted" style="font-size:11px">Загружаем историю…</div>
   </section>
   <section id="profile" class="page">
    <div class="welcome"><div class="eyebrow">АККАУНТ</div><h1>Мой профиль</h1><p>Твоя статистика KYLE VPN.</p></div>
@@ -72,7 +72,7 @@ h1{font-size:28px;line-height:1.12;letter-spacing:-.045em;margin:4px 0 7px}.mute
   </section>
   <section id="wheel" class="page">
    <div class="welcome"><div class="eyebrow">БОНУСНАЯ ИГРА</div><h1>Колесо фортуны</h1><p>Крути колесо и выигрывай бонусные рубли.</p></div>
-   <div class="card"><div class="wheel-wrap"><div class="pointer"></div><div class="wheel" id="wheelGraphic"></div></div><p class="wheel-note">Бесплатная попытка раз в 24 часа. Дополнительное вращение — 10 ₽ с бонусного счёта.</p><button class="btn" style="width:100%;margin-top:14px" disabled>Скоро — подключаем честный розыгрыш</button><div class="notice">Результат будет определять сервер, а анимация остановится на выпавшем секторе. Нельзя подменить приз на стороне телефона.</div></div>
+   <div class="card"><div class="wheel-wrap"><div class="pointer"></div><div class="wheel" id="wheelGraphic"></div></div><p class="wheel-note">Бесплатная попытка раз в 24 часа. Дополнительное вращение — 10 ₽ с бонусного счёта.</p><div class="grid2" style="margin-top:14px"><button class="btn" id="spinFree" type="button" style="width:100%">Бесплатно</button><button class="btn ghost" id="spinPaid" type="button" style="width:100%">За 10 ₽</button></div><div class="grid2" style="margin-top:12px"><div class="stat"><strong>0 ₽ · 35%</strong><span>Без выигрыша</span></div><div class="stat"><strong>2 ₽ · 30%</strong><span>Шанс выигрыша</span></div><div class="stat"><strong>5 ₽ · 20%</strong><span>Шанс выигрыша</span></div><div class="stat"><strong>10 ₽ · 10%</strong><span>Шанс выигрыша</span></div></div><div class="notice">25 ₽ — 4% · 50 ₽ — 1%. Приз определяет сервер, а анимация останавливается на фактическом результате.</div></div>
   </section>
   <section id="referral" class="page">
    <div class="welcome"><div class="eyebrow">ПРИГЛАШАЙ ДРУЗЕЙ</div><h1>Бонусы за друзей</h1><p>Поделись ссылкой и получай вознаграждение.</p></div>
@@ -109,6 +109,89 @@ h1{font-size:28px;line-height:1.12;letter-spacing:-.045em;margin:4px 0 7px}.mute
  }
  document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
  document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+ let currentWheelRotation = 0;
+ async function loadOverview() {
+   const response = await fetch("/api/miniapp/overview", {credentials:"same-origin",cache:"no-store"});
+   const data = await response.json();
+   if (!response.ok) throw new Error(data.error || "Не удалось загрузить данные аккаунта.");
+   const sub = data.subscription || {};
+   const balance = Number(data.balance || 0);
+   const rank = data.rank || {};
+   document.getElementById("subStatus").textContent = sub.active ? "Активна" : "Не активна";
+   document.getElementById("balanceHome").textContent = balance + " ₽";
+   document.getElementById("rankHome").textContent = rank.name || "—";
+   document.getElementById("refHome").textContent = String(data.referral_count || 0);
+   document.getElementById("bonusBalance").innerHTML = balance + ' <small>₽</small>';
+   document.getElementById("profileRank").textContent = rank.name || "—";
+   document.getElementById("profileBalance").textContent = balance + " ₽";
+   document.getElementById("subTitle").textContent = sub.active ? "Подписка активна" : "Подписка не активна";
+   if (sub.until) {
+     const date = new Date(sub.until);
+     document.getElementById("subUntil").textContent = "Действует до " + date.toLocaleString("ru-RU", {dateStyle:"medium",timeStyle:"short"});
+   } else {
+     document.getElementById("subUntil").textContent = sub.trial_used ? "Пробный доступ уже использован." : "Пробный доступ на 24 часа доступен в тестовом боте.";
+   }
+   const free = document.getElementById("spinFree");
+   const paid = document.getElementById("spinPaid");
+   free.disabled = !data.wheel?.free_available;
+   free.textContent = free.disabled ? "Бесплатная попытка использована" : "Бесплатно";
+   paid.disabled = balance < Number(data.wheel?.paid_spin_price || 10);
+   paid.textContent = "За " + Number(data.wheel?.paid_spin_price || 10) + " ₽";
+ }
+ async function loadHistory() {
+   const box = document.getElementById("transactionHistory");
+   try {
+     const response = await fetch("/api/miniapp/history", {credentials:"same-origin",cache:"no-store"});
+     const data = await response.json();
+     if (!response.ok) throw new Error(data.error || "История недоступна");
+     const rows = data.transactions || [];
+     box.replaceChildren();
+     if (!rows.length) { box.textContent = "Операций пока нет."; return; }
+     rows.forEach(item => {
+       const row = document.createElement("div");
+       row.className = "tariff";
+       const left = document.createElement("div");
+       const title = document.createElement("b");
+       title.textContent = item.reason || "Операция";
+       const date = document.createElement("small");
+       date.textContent = item.created_at || "";
+       left.append(title,date);
+       const amount = document.createElement("div");
+       amount.className = "price";
+       amount.textContent = (Number(item.amount) > 0 ? "+" : "") + item.amount + " ₽";
+       row.append(left,amount);
+       box.append(row);
+     });
+   } catch (e) { box.textContent = e.message; }
+ }
+ async function spinWheel(spinType) {
+   const free = document.getElementById("spinFree");
+   const paid = document.getElementById("spinPaid");
+   free.disabled = true; paid.disabled = true;
+   try {
+     const response = await fetch("/api/miniapp/wheel", {
+       method:"POST", credentials:"same-origin",
+       headers:{"Content-Type":"application/json"},
+       body:JSON.stringify({spin_type:spinType})
+     });
+     const result = await response.json();
+     if (!response.ok) throw new Error(result.error || "Не удалось выполнить вращение.");
+     const centers = {0:63,2:180,5:270,10:324,25:349.2,50:358.2};
+     const center = centers[Number(result.prize)] ?? 63;
+     const offset = (360 - center - (currentWheelRotation % 360) + 360) % 360;
+     currentWheelRotation += 360 * 5 + offset;
+     document.getElementById("wheelGraphic").style.transform = "rotate(" + currentWheelRotation + "deg)";
+     setTimeout(async () => {
+       showMessage(result.prize > 0 ? "Поздравляем! Выигрыш: " + result.prize + " ₽" : "В этот раз без выигрыша. Удачи в следующий раз!");
+       await loadOverview(); await loadHistory();
+     }, 4700);
+   } catch (e) {
+     showMessage(e.message, true);
+     await loadOverview().catch(()=>{});
+   }
+ }
+ document.getElementById("spinFree").addEventListener("click",()=>spinWheel("free"));
+ document.getElementById("spinPaid").addEventListener("click",()=>spinWheel("paid"));
  async function start() {
    if (!tg || !tg.initData) {
      loginText.textContent="Это приложение открывается внутри Telegram. Запусти его кнопкой Mini App в тестовом боте KYLE VPN.";
@@ -128,6 +211,8 @@ h1{font-size:28px;line-height:1.12;letter-spacing:-.045em;margin:4px 0 7px}.mute
      document.getElementById("profileName").textContent=u.first_name||u.username||"Пользователь";
      login.classList.add("hide"); shell.classList.remove("hide");
      tg.MainButton?.hide();
+     await loadOverview();
+     await loadHistory();
    } catch(e) {
      loginText.textContent=e.message||"Ошибка входа. Попробуй открыть Mini App ещё раз.";
      showMessage(loginText.textContent,true);
