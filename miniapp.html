@@ -72,7 +72,7 @@ h1{font-size:28px;line-height:1.12;letter-spacing:-.045em;margin:4px 0 7px}.mute
   </section>
   <section id="wheel" class="page">
    <div class="welcome"><div class="eyebrow">БОНУСНАЯ ИГРА</div><h1>Колесо фортуны</h1><p>Бонусная игра будет подключена на следующем этапе.</p></div>
-   <div class="card"><div class="wheel-wrap"><div class="pointer"></div><div class="wheel" id="wheelGraphic"></div></div><p class="wheel-note">Вращения временно отключены. На этом этапе Mini App работает только в режиме просмотра.</p><div class="grid2" style="margin-top:14px"><button class="btn" id="spinFree" type="button" style="width:100%">Бесплатно</button><button class="btn ghost" id="spinPaid" type="button" style="width:100%">За 10 ₽</button></div><div class="grid2" style="margin-top:12px"><div class="stat"><strong>0 ₽ · 35%</strong><span>Без выигрыша</span></div><div class="stat"><strong>2 ₽ · 30%</strong><span>Шанс выигрыша</span></div><div class="stat"><strong>5 ₽ · 20%</strong><span>Шанс выигрыша</span></div><div class="stat"><strong>10 ₽ · 10%</strong><span>Шанс выигрыша</span></div></div><div class="notice">Колесо временно отключено. Баланс и данные аккаунта не изменяются.</div></div>
+   <div class="card"><div class="wheel-wrap"><div class="pointer"></div><div class="wheel" id="wheelGraphic"></div></div><p class="wheel-note">Вращения временно отключены. На этом этапе Mini App работает только в режиме просмотра.</p><div class="grid2" style="margin-top:14px"><button class="btn" id="spinFree" type="button" style="width:100%" disabled>Скоро</button><button class="btn ghost" id="spinPaid" type="button" style="width:100%" disabled>Скоро</button></div><div class="notice">Колесо временно отключено. Вероятности призов и правила опубликуем после подключения и проверки механики. Баланс не списывается.</div></div>
   </section>
   <section id="referral" class="page">
    <div class="welcome"><div class="eyebrow">ПРИГЛАШАЙ ДРУЗЕЙ</div><h1>Бонусы за друзей</h1><p>Поделись ссылкой и получай вознаграждение.</p></div>
@@ -166,34 +166,7 @@ h1{font-size:28px;line-height:1.12;letter-spacing:-.045em;margin:4px 0 7px}.mute
  }
  async function spinWheel(spinType) {
    showMessage("Колесо фортуны подключим на следующем этапе.");
-   return;
-   const free = document.getElementById("spinFree");
-   const paid = document.getElementById("spinPaid");
-   free.disabled = true; paid.disabled = true;
-   try {
-     const response = await fetch("/api/miniapp/wheel", {
-       method:"POST", credentials:"same-origin",
-       headers:{"Content-Type":"application/json"},
-       body:JSON.stringify({spin_type:spinType})
-     });
-     const result = await response.json();
-     if (!response.ok) throw new Error(result.error || "Не удалось выполнить вращение.");
-     const centers = {0:63,2:180,5:270,10:324,25:349.2,50:358.2};
-     const center = centers[Number(result.prize)] ?? 63;
-     const offset = (360 - center - (currentWheelRotation % 360) + 360) % 360;
-     currentWheelRotation += 360 * 5 + offset;
-     document.getElementById("wheelGraphic").style.transform = "rotate(" + currentWheelRotation + "deg)";
-     setTimeout(async () => {
-       showMessage(result.prize > 0 ? "Поздравляем! Выигрыш: " + result.prize + " ₽" : "В этот раз без выигрыша. Удачи в следующий раз!");
-       await loadOverview(); await loadHistory();
-     }, 4700);
-   } catch (e) {
-     showMessage(e.message, true);
-     await loadOverview().catch(()=>{});
-   }
  }
- document.getElementById("spinFree").addEventListener("click",()=>spinWheel("free"));
- document.getElementById("spinPaid").addEventListener("click",()=>spinWheel("paid"));
  async function start() {
    if (!tg || !tg.initData) {
      loginText.textContent="Это приложение открывается внутри Telegram. Запусти его кнопкой Mini App в тестовом боте KYLE VPN.";
