@@ -33,7 +33,7 @@ h1{font-size:28px;line-height:1.12;letter-spacing:-.045em;margin:4px 0 7px}.mute
  <main class="app">
   <header class="top"><div class="brand"><div class="mark">K</div><span>KYLE VPN</span></div><div class="secure">ЗАЩИЩЁННОЕ СОЕДИНЕНИЕ</div></header>
   <section id="home" class="page active">
-   <div class="welcome"><div class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</div><h1>Привет, <span id="firstName">друг</span> 👋</h1><p>Управляй подпиской, бонусами и подключением.</p></div>
+   <div class="welcome"><div class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</div><h1>Привет, <span id="firstName">друг</span> 👋</h1><p>Просматривай подписку, баланс и профиль в одном месте.</p></div>
    <div class="card hero"><div class="eyebrow">KYLE VPN PREMIUM</div><h2>Свобода в сети.<br>Всё под контролем.</h2><p>Твой личный центр управления VPN — прямо в Telegram.</p><div class="hero-actions"><button class="btn" data-go="shop">Выбрать тариф</button><button class="btn ghost" data-go="profile">Мой профиль</button></div></div>
    <div class="grid2">
     <div class="stat"><strong id="subStatus">—</strong><span>Подписка</span></div>
@@ -43,25 +43,25 @@ h1{font-size:28px;line-height:1.12;letter-spacing:-.045em;margin:4px 0 7px}.mute
    </div>
    <div class="section-head"><h3>Быстрый доступ</h3></div>
    <button class="feature" data-go="connection"><span class="ico">⌁</span><span class="copy"><b>Моё подключение</b><small>Доступ и управление VPN</small></span><span class="arrow">›</span></button>
-   <button class="feature" data-go="wheel"><span class="ico">◎</span><span class="copy"><b>Колесо фортуны</b><small>Испытай удачу и получи бонусы</small></span><span class="arrow">›</span></button>
+   <button class="feature" data-go="wheel"><span class="ico">◎</span><span class="copy"><b>Колесо фортуны · скоро</b><small>Бонусная игра появится на следующем этапе</small></span><span class="arrow">›</span></button>
    <button class="feature" data-go="referral"><span class="ico">♧</span><span class="copy"><b>Пригласить друга · +10 ₽</b><small>Получай бонусы за новых клиентов</small></span><span class="arrow">›</span></button>
   </section>
   <section id="subscription" class="page">
    <div class="welcome"><div class="eyebrow">ТВОЙ ДОСТУП</div><h1>Подписка</h1><p>Состояние и срок действия VPN.</p></div>
-   <div class="card"><div class="eyebrow">ТЕКУЩИЙ СТАТУС</div><h2 id="subTitle">Загружаем данные…</h2><p id="subUntil" class="muted">Информация появится после подключения базы тестового бота.</p><button class="btn" data-go="shop">Продлить подписку</button></div>
+   <div class="card"><div class="eyebrow">ТЕКУЩИЙ СТАТУС</div><h2 id="subTitle">Загружаем данные…</h2><p id="subUntil" class="muted">Данные загружаются из твоего аккаунта KYLE VPN.</p><button class="btn" data-go="shop">Продлить подписку</button></div>
    <button class="feature" data-go="connection"><span class="ico">⌁</span><span class="copy"><b>Настроить подключение</b><small>Ссылка и инструкция для Happ</small></span><span class="arrow">›</span></button>
   </section>
   <section id="shop" class="page">
-   <div class="welcome"><div class="eyebrow">ТАРИФЫ KYLE VPN</div><h1>Выбери свой план</h1><p>Оплата картой или бонусными рублями — по правилам тестового бота.</p></div>
+   <div class="welcome"><div class="eyebrow">ТАРИФЫ KYLE VPN</div><h1>Выбери свой план</h1><p>Тарифы KYLE VPN. Покупки подключим на следующем этапе.</p></div>
    <div class="tariff"><div><b>1 месяц</b><small>30 дней доступа</small></div><div class="price">149 ₽</div></div>
    <div class="tariff"><div><b>3 месяца <span class="tag">ВЫГОДНО</span></b><small>90 дней доступа</small></div><div class="price">399 ₽</div></div>
    <div class="tariff"><div><b>6 месяцев</b><small>180 дней доступа</small></div><div class="price">699 ₽</div></div>
    <div class="tariff"><div><b>12 месяцев</b><small>365 дней доступа</small></div><div class="price">1 199 ₽</div></div>
-   <div class="notice">Пока подключаем платёжный backend тестового бота. Покупки в интерфейсе ещё не активны — средства не списываются.</div>
+   <div class="notice">Это ознакомительный режим: покупка и списание средств пока отключены.</div>
   </section>
   <section id="bonus" class="page">
    <div class="welcome"><div class="eyebrow">ТВОИ БОНУСЫ</div><h1>Бонусный счёт</h1><p>Копи рубли и используй их для оплаты подписки.</p></div>
-   <div class="card"><div class="eyebrow">ДОСТУПНО</div><div class="balance" id="bonusBalance">— <small>₽</small></div><p class="muted">Баланс загрузится из базы тестового бота.</p></div>
+   <div class="card"><div class="eyebrow">ДОСТУПНО</div><div class="balance" id="bonusBalance">— <small>₽</small></div><p class="muted">Баланс загружается из твоего аккаунта KYLE VPN.</p></div>
    <button class="feature" data-go="referral"><span class="ico">♧</span><span class="copy"><b>Пригласи друга</b><small>+10 ₽ за нового активированного пользователя</small></span><span class="arrow">›</span></button>
    <div class="section-head"><h3>Последние операции</h3></div><div id="transactionHistory" class="muted" style="font-size:11px">Загружаем историю…</div>
   </section>
@@ -71,17 +71,17 @@ h1{font-size:28px;line-height:1.12;letter-spacing:-.045em;margin:4px 0 7px}.mute
    <div class="card"><div class="eyebrow">СИСТЕМА УРОВНЕЙ</div><div class="tariff"><b>Bronze</b><small>Стартовый уровень</small></div><div class="tariff"><b>Silver</b><small>От 500 ₽ покупок</small></div><div class="tariff"><b>Gold</b><small>От 1 500 ₽ покупок</small></div><div class="tariff"><b>Diamond</b><small>От 3 000 ₽ покупок</small></div><div class="tariff"><b>Legend</b><small>От 5 000 ₽ покупок</small></div></div>
   </section>
   <section id="wheel" class="page">
-   <div class="welcome"><div class="eyebrow">БОНУСНАЯ ИГРА</div><h1>Колесо фортуны</h1><p>Крути колесо и выигрывай бонусные рубли.</p></div>
-   <div class="card"><div class="wheel-wrap"><div class="pointer"></div><div class="wheel" id="wheelGraphic"></div></div><p class="wheel-note">Бесплатная попытка раз в 24 часа. Дополнительное вращение — 10 ₽ с бонусного счёта.</p><div class="grid2" style="margin-top:14px"><button class="btn" id="spinFree" type="button" style="width:100%">Бесплатно</button><button class="btn ghost" id="spinPaid" type="button" style="width:100%">За 10 ₽</button></div><div class="grid2" style="margin-top:12px"><div class="stat"><strong>0 ₽ · 35%</strong><span>Без выигрыша</span></div><div class="stat"><strong>2 ₽ · 30%</strong><span>Шанс выигрыша</span></div><div class="stat"><strong>5 ₽ · 20%</strong><span>Шанс выигрыша</span></div><div class="stat"><strong>10 ₽ · 10%</strong><span>Шанс выигрыша</span></div></div><div class="notice">25 ₽ — 4% · 50 ₽ — 1%. Приз определяет сервер, а анимация останавливается на фактическом результате.</div></div>
+   <div class="welcome"><div class="eyebrow">БОНУСНАЯ ИГРА</div><h1>Колесо фортуны</h1><p>Бонусная игра будет подключена на следующем этапе.</p></div>
+   <div class="card"><div class="wheel-wrap"><div class="pointer"></div><div class="wheel" id="wheelGraphic"></div></div><p class="wheel-note">Вращения временно отключены. На этом этапе Mini App работает только в режиме просмотра.</p><div class="grid2" style="margin-top:14px"><button class="btn" id="spinFree" type="button" style="width:100%">Бесплатно</button><button class="btn ghost" id="spinPaid" type="button" style="width:100%">За 10 ₽</button></div><div class="grid2" style="margin-top:12px"><div class="stat"><strong>0 ₽ · 35%</strong><span>Без выигрыша</span></div><div class="stat"><strong>2 ₽ · 30%</strong><span>Шанс выигрыша</span></div><div class="stat"><strong>5 ₽ · 20%</strong><span>Шанс выигрыша</span></div><div class="stat"><strong>10 ₽ · 10%</strong><span>Шанс выигрыша</span></div></div><div class="notice">Колесо временно отключено. Баланс и данные аккаунта не изменяются.</div></div>
   </section>
   <section id="referral" class="page">
    <div class="welcome"><div class="eyebrow">ПРИГЛАШАЙ ДРУЗЕЙ</div><h1>Бонусы за друзей</h1><p>Поделись ссылкой и получай вознаграждение.</p></div>
-   <div class="card"><div class="balance">+10 <small>₽ за друга</small></div><p class="muted">Бонус начисляется за каждого нового приглашённого пользователя после активации.</p><div class="notice">Персональная ссылка и счётчик приглашений загрузятся из базы тестового бота.</div><button class="btn ghost" style="width:100%" disabled>Ссылка появится после интеграции</button></div>
+   <div class="card"><div class="balance">+10 <small>₽ за друга</small></div><p class="muted">Бонус начисляется за каждого нового приглашённого пользователя после активации.</p><div class="notice">Счётчик приглашений загружается из твоего аккаунта. Ссылку подключим позже.</div><button class="btn ghost" style="width:100%" disabled>Ссылка появится после интеграции</button></div>
   </section>
   <section id="connection" class="page">
    <div class="welcome"><div class="eyebrow">VPN ACCESS</div><h1>Подключение</h1><p>Управление устройствами и конфигурацией.</p></div>
-   <div class="card"><div class="eyebrow">ТВОЙ VPN</div><h2>Персональная конфигурация</h2><p class="muted">После подключения backend здесь появится твоя ссылка и статус активных подключений.</p><button class="btn" data-go="subscription">Проверить подписку</button></div>
-   <div class="notice">Проверка скорости и управление подключениями будут связаны с существующими функциями тестового бота.</div>
+   <div class="card"><div class="eyebrow">ТВОЙ VPN</div><h2>Управление подключением</h2><p class="muted">Управление VPN-подключениями подключим на следующем этапе.</p><button class="btn" data-go="subscription">Проверить подписку</button></div>
+   <div class="notice">Проверка скорости и управление подключениями пока остаются в Telegram-боте.</div>
   </section>
   <div id="globalMessage" class="notice hide" role="status"></div>
  </main>
@@ -129,14 +129,14 @@ h1{font-size:28px;line-height:1.12;letter-spacing:-.045em;margin:4px 0 7px}.mute
      const date = new Date(sub.until);
      document.getElementById("subUntil").textContent = "Действует до " + date.toLocaleString("ru-RU", {dateStyle:"medium",timeStyle:"short"});
    } else {
-     document.getElementById("subUntil").textContent = sub.trial_used ? "Пробный доступ уже использован." : "Пробный доступ на 24 часа доступен в тестовом боте.";
+     document.getElementById("subUntil").textContent = sub.trial_used ? "Пробный доступ уже использован." : "Информация о пробном доступе доступна в Telegram-боте.";
    }
    const free = document.getElementById("spinFree");
    const paid = document.getElementById("spinPaid");
-   free.disabled = !data.wheel?.free_available;
-   free.textContent = free.disabled ? "Бесплатная попытка использована" : "Бесплатно";
-   paid.disabled = balance < Number(data.wheel?.paid_spin_price || 10);
-   paid.textContent = "За " + Number(data.wheel?.paid_spin_price || 10) + " ₽";
+   free.disabled = true;
+   free.textContent = "Скоро";
+   paid.disabled = true;
+   paid.textContent = "Скоро";
  }
  async function loadHistory() {
    const box = document.getElementById("transactionHistory");
@@ -165,6 +165,8 @@ h1{font-size:28px;line-height:1.12;letter-spacing:-.045em;margin:4px 0 7px}.mute
    } catch (e) { box.textContent = e.message; }
  }
  async function spinWheel(spinType) {
+   showMessage("Колесо фортуны подключим на следующем этапе.");
+   return;
    const free = document.getElementById("spinFree");
    const paid = document.getElementById("spinPaid");
    free.disabled = true; paid.disabled = true;
