@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#080d18">
+<title>KYLE VPN — Mini App</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#101a2b;--panel2:#14213a;--line:#223451;--text:#f2f6ff;--muted:#91a1bb;--blue:#55a5ff;--cyan:#62e1ff;--green:#73e0b0;--danger:#ff788e;--safe-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:radial-gradient(ellipse at 90% -10%,#164e8a55,transparent 42%),var(--bg);color:var(--text);font:14px/1.5 Inter,Manrope,system-ui,-apple-system,sans-serif;min-height:100vh;padding-bottom:calc(86px + var(--safe-bottom))}
+button{font:inherit;color:inherit}button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.app{width:min(720px,100%);margin:0 auto;padding:18px 16px 30px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.13em;font-size:13px}.mark{width:37px;height:37px;border-radius:12px;background:linear-gradient(145deg,#8bd7ff,#2879e9);display:grid;place-items:center;color:#061324;font-size:21px;font-weight:1000;box-shadow:0 6px 24px #258cff44}.secure{font-size:10px;color:var(--green);display:flex;align-items:center;gap:6px}.secure:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+h1{font-size:28px;line-height:1.12;letter-spacing:-.045em;margin:4px 0 7px}.muted{color:var(--muted)}.eyebrow{font-size:10px;font-weight:900;letter-spacing:.16em;color:var(--cyan);text-transform:uppercase}.welcome{margin:0 0 19px}.welcome p{margin:0;color:var(--muted);font-size:12px}
+.card{background:linear-gradient(145deg,#14213a,#0e1728);border:1px solid var(--line);border-radius:19px;padding:17px;margin-bottom:13px;box-shadow:0 10px 28px #0002}.hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#123b70,#10213d 65%,#0d192c);border-color:#2d5a91;padding:20px}.hero:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #6abaff28;border-radius:50%;right:-65px;top:-85px;box-shadow:0 0 0 22px #6abaff0a,0 0 0 48px #6abaff08}.hero .eyebrow,.hero h2,.hero p,.hero .hero-actions{position:relative;z-index:1}.hero h2{font-size:23px;line-height:1.18;margin:7px 0}.hero p{color:#c0d8f6;font-size:12px;max-width:330px;margin:0 0 15px}.hero-actions{display:flex;gap:9px;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;padding:11px 15px;font-size:12px;font-weight:850;background:linear-gradient(100deg,#67caff,#438fff);color:#061427;cursor:pointer}.btn.ghost{background:#ffffff10;color:var(--text);border:1px solid #ffffff20}.btn:disabled{opacity:.42;cursor:not-allowed}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#ffffff06;border:1px solid #ffffff10;border-radius:15px;padding:13px}.stat strong{display:block;font-size:20px;letter-spacing:-.04em}.stat span{font-size:10px;color:var(--muted)}.section-head{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px}.section-head h3{margin:0;font-size:15px}.link{border:0;background:none;color:var(--cyan);font-size:11px;font-weight:800;padding:5px;cursor:pointer}
+.feature{display:flex;align-items:center;gap:12px;width:100%;padding:13px;background:#ffffff05;border:1px solid #ffffff0e;border-radius:14px;text-align:left;cursor:pointer;margin-top:8px}.feature:active{transform:scale(.99)}.ico{width:38px;height:38px;flex:none;border-radius:12px;background:#368dff20;color:#77c7ff;display:grid;place-items:center;font-size:18px}.feature .copy{flex:1;min-width:0}.feature b{display:block;font-size:12px}.feature small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.arrow{color:#7f93b2;font-size:18px}
+.page{display:none}.page.active{display:block;animation:appear .2s ease}@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.tariff{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border:1px solid var(--line);border-radius:14px;margin-top:9px;background:#ffffff05}.tariff b{display:block;font-size:13px}.tariff small{color:var(--muted);font-size:10px}.price{font-weight:900;color:var(--cyan);white-space:nowrap}.tag{font-size:9px;color:var(--green);border:1px solid #73e0b044;border-radius:20px;padding:3px 7px;margin-left:5px}
+.balance{font-size:34px;font-weight:950;letter-spacing:-.06em}.balance small{font-size:14px;color:var(--muted)}.progress{height:8px;background:#ffffff12;border-radius:20px;overflow:hidden;margin:12px 0 7px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#398eff,#64dfff);border-radius:20px}
+.wheel-wrap{display:grid;place-items:center;padding:15px 0}.wheel{width:min(270px,75vw);aspect-ratio:1;border-radius:50%;border:8px solid #1c3e68;box-shadow:0 0 0 4px #0a1424,0 0 35px #298eff35;position:relative;background:conic-gradient(#2f82e8 0 60deg,#142c50 60deg 120deg,#38a8cc 120deg 180deg,#193c69 180deg 240deg,#286ac0 240deg 300deg,#142c50 300deg 360deg);transition:transform 4.5s cubic-bezier(.12,.75,.08,1)}.wheel:after{content:"K";position:absolute;inset:38%;border-radius:50%;background:linear-gradient(145deg,#e1f6ff,#438fff);display:grid;place-items:center;color:#07172c;font-weight:1000;font-size:25px;border:5px solid #0a1a31;box-shadow:0 0 20px #0008}.pointer{width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:24px solid #e6f8ff;filter:drop-shadow(0 3px 5px #0009);margin-bottom:-7px;z-index:2}.wheel-note{font-size:11px;color:var(--muted);text-align:center;max-width:330px}
+.notice{padding:12px 13px;border:1px solid #3c5a7c;background:#15243a;border-radius:13px;color:#c5d8f1;font-size:11px;margin-top:12px}.notice.error{border-color:#884556;color:#ffc4ce;background:#3a1c29}
+.login{min-height:55vh;display:grid;place-items:center;text-align:center}.login .card{max-width:440px;padding:26px}.login .mark{margin:0 auto 15px;width:52px;height:52px;font-size:26px}.login p{color:var(--muted);font-size:12px}.bottom{position:fixed;z-index:10;bottom:0;left:0;right:0;padding:9px 10px calc(9px + var(--safe-bottom));background:#091222ed;backdrop-filter:blur(18px);border-top:1px solid #ffffff12}.nav{width:min(720px,100%);margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.nav button{background:none;border:0;border-radius:12px;color:#8294b1;font-size:9px;font-weight:750;padding:7px 2px;display:grid;justify-items:center;gap:3px;cursor:pointer}.nav button span{font-size:18px;line-height:1.1}.nav button.active{background:#2c83ed20;color:#8fd3ff}
+.spinner{width:18px;height:18px;border:2px solid #ffffff30;border-top-color:var(--cyan);border-radius:50%;display:inline-block;animation:spin .7s linear infinite;vertical-align:middle}@keyframes spin{to{transform:rotate(360deg)}}.hide{display:none!important}
+@media(min-width:600px){.app{padding-top:25px}.hero{padding:26px}.grid2{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div id="login" class="app login">
+ <div class="card"><div class="mark">K</div><div class="eyebrow">KYLE VPN · MINI APP</div><h1>Твой VPN —<br>в одном месте</h1><p id="loginText">Открой приложение из Telegram, чтобы безопасно войти в свой аккаунт.</p><button class="btn" id="retry" type="button">Проверить подключение</button></div>
+</div>
+<div id="shell" class="hide">
+ <main class="app">
+  <header class="top"><div class="brand"><div class="mark">K</div><span>KYLE VPN</span></div><div class="secure">ЗАЩИЩЁННОЕ СОЕДИНЕНИЕ</div></header>
+  <section id="home" class="page active">
+   <div class="welcome"><div class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</div><h1>Привет, <span id="firstName">друг</span> 👋</h1><p>Управляй подпиской, бонусами и подключением.</p></div>
+   <div class="card hero"><div class="eyebrow">KYLE VPN PREMIUM</div><h2>Свобода в сети.<br>Всё под контролем.</h2><p>Твой личный центр управления VPN — прямо в Telegram.</p><div class="hero-actions"><button class="btn" data-go="shop">Выбрать тариф</button><button class="btn ghost" data-go="profile">Мой профиль</button></div></div>
+   <div class="grid2">
+    <div class="stat"><strong id="subStatus">—</strong><span>Подписка</span></div>
+    <div class="stat"><strong id="balanceHome">— ₽</strong><span>Бонусный баланс</span></div>
+    <div class="stat"><strong id="rankHome">—</strong><span>Твой уровень</span></div>
+    <div class="stat"><strong id="refHome">—</strong><span>Приглашено друзей</span></div>
+   </div>
+   <div class="section-head"><h3>Быстрый доступ</h3></div>
+   <button class="feature" data-go="connection"><span class="ico">⌁</span><span class="copy"><b>Моё подключение</b><small>Доступ и управление VPN</small></span><span class="arrow">›</span></button>
+   <button class="feature" data-go="wheel"><span class="ico">◎</span><span class="copy"><b>Колесо фортуны</b><small>Испытай удачу и получи бонусы</small></span><span class="arrow">›</span></button>
+   <button class="feature" data-go="referral"><span class="ico">♧</span><span class="copy"><b>Пригласить друга · +10 ₽</b><small>Получай бонусы за новых клиентов</small></span><span class="arrow">›</span></button>
+  </section>
+  <section id="subscription" class="page">
+   <div class="welcome"><div class="eyebrow">ТВОЙ ДОСТУП</div><h1>Подписка</h1><p>Состояние и срок действия VPN.</p></div>
+   <div class="card"><div class="eyebrow">ТЕКУЩИЙ СТАТУС</div><h2 id="subTitle">Загружаем данные…</h2><p id="subUntil" class="muted">Информация появится после подключения базы тестового бота.</p><button class="btn" data-go="shop">Продлить подписку</button></div>
+   <button class="feature" data-go="connection"><span class="ico">⌁</span><span class="copy"><b>Настроить подключение</b><small>Ссылка и инструкция для Happ</small></span><span class="arrow">›</span></button>
+  </section>
+  <section id="shop" class="page">
+   <div class="welcome"><div class="eyebrow">ТАРИФЫ KYLE VPN</div><h1>Выбери свой план</h1><p>Оплата картой или бонусными рублями — по правилам тестового бота.</p></div>
+   <div class="tariff"><div><b>1 месяц</b><small>30 дней доступа</small></div><div class="price">149 ₽</div></div>
+   <div class="tariff"><div><b>3 месяца <span class="tag">ВЫГОДНО</span></b><small>90 дней доступа</small></div><div class="price">399 ₽</div></div>
+   <div class="tariff"><div><b>6 месяцев</b><small>180 дней доступа</small></div><div class="price">699 ₽</div></div>
+   <div class="tariff"><div><b>12 месяцев</b><small>365 дней доступа</small></div><div class="price">1 199 ₽</div></div>
+   <div class="notice">Пока подключаем платёжный backend тестового бота. Покупки в интерфейсе ещё не активны — средства не списываются.</div>
+  </section>
+  <section id="bonus" class="page">
+   <div class="welcome"><div class="eyebrow">ТВОИ БОНУСЫ</div><h1>Бонусный счёт</h1><p>Копи рубли и используй их для оплаты подписки.</p></div>
+   <div class="card"><div class="eyebrow">ДОСТУПНО</div><div class="balance" id="bonusBalance">— <small>₽</small></div><p class="muted">Баланс загрузится из базы тестового бота.</p></div>
+   <button class="feature" data-go="referral"><span class="ico">♧</span><span class="copy"><b>Пригласи друга</b><small>+10 ₽ за нового активированного пользователя</small></span><span class="arrow">›</span></button>
+   <div class="notice">История начислений, списаний и покупки тарифов появится после подключения API.</div>
+  </section>
+  <section id="profile" class="page">
+   <div class="welcome"><div class="eyebrow">АККАУНТ</div><h1>Мой профиль</h1><p>Твоя статистика KYLE VPN.</p></div>
+   <div class="card"><div class="tariff"><div><b>Telegram ID</b></div><div class="price" id="telegramId">—</div></div><div class="tariff"><div><b>Имя</b></div><div class="price" id="profileName">—</div></div><div class="tariff"><div><b>Уровень</b></div><div class="price" id="profileRank">—</div></div><div class="tariff"><div><b>Бонусный баланс</b></div><div class="price" id="profileBalance">— ₽</div></div></div>
+   <div class="card"><div class="eyebrow">СИСТЕМА УРОВНЕЙ</div><div class="tariff"><b>Bronze</b><small>Стартовый уровень</small></div><div class="tariff"><b>Silver</b><small>От 500 ₽ покупок</small></div><div class="tariff"><b>Gold</b><small>От 1 500 ₽ покупок</small></div><div class="tariff"><b>Diamond</b><small>От 3 000 ₽ покупок</small></div><div class="tariff"><b>Legend</b><small>От 5 000 ₽ покупок</small></div></div>
+  </section>
+  <section id="wheel" class="page">
+   <div class="welcome"><div class="eyebrow">БОНУСНАЯ ИГРА</div><h1>Колесо фортуны</h1><p>Крути колесо и выигрывай бонусные рубли.</p></div>
+   <div class="card"><div class="wheel-wrap"><div class="pointer"></div><div class="wheel" id="wheelGraphic"></div></div><p class="wheel-note">Бесплатная попытка раз в 24 часа. Дополнительное вращение — 10 ₽ с бонусного счёта.</p><button class="btn" style="width:100%;margin-top:14px" disabled>Скоро — подключаем честный розыгрыш</button><div class="notice">Результат будет определять сервер, а анимация остановится на выпавшем секторе. Нельзя подменить приз на стороне телефона.</div></div>
+  </section>
+  <section id="referral" class="page">
+   <div class="welcome"><div class="eyebrow">ПРИГЛАШАЙ ДРУЗЕЙ</div><h1>Бонусы за друзей</h1><p>Поделись ссылкой и получай вознаграждение.</p></div>
+   <div class="card"><div class="balance">+10 <small>₽ за друга</small></div><p class="muted">Бонус начисляется за каждого нового приглашённого пользователя после активации.</p><div class="notice">Персональная ссылка и счётчик приглашений загрузятся из базы тестового бота.</div><button class="btn ghost" style="width:100%" disabled>Ссылка появится после интеграции</button></div>
+  </section>
+  <section id="connection" class="page">
+   <div class="welcome"><div class="eyebrow">VPN ACCESS</div><h1>Подключение</h1><p>Управление устройствами и конфигурацией.</p></div>
+   <div class="card"><div class="eyebrow">ТВОЙ VPN</div><h2>Персональная конфигурация</h2><p class="muted">После подключения backend здесь появится твоя ссылка и статус активных подключений.</p><button class="btn" data-go="subscription">Проверить подписку</button></div>
+   <div class="notice">Проверка скорости и управление подключениями будут связаны с существующими функциями тестового бота.</div>
+  </section>
+  <div id="globalMessage" class="notice hide" role="status"></div>
+ </main>
+ <nav class="bottom"><div class="nav">
+  <button class="active" data-page="home"><span>⌂</span>Главная</button>
+  <button data-page="subscription"><span>◷</span>Подписка</button>
+  <button data-page="shop"><span>＋</span>Тарифы</button>
+  <button data-page="bonus"><span>₽</span>Бонусы</button>
+  <button data-page="profile"><span>◎</span>Профиль</button>
+ </div></nav>
+</div>
+<script>
+(() => {
+ const tg = window.Telegram?.WebApp;
+ const login = document.getElementById("login");
+ const shell = document.getElementById("shell");
+ const loginText = document.getElementById("loginText");
+ const msg = document.getElementById("globalMessage");
+ const showMessage = (text, error=false) => { msg.textContent=text; msg.classList.remove("hide"); msg.classList.toggle("error",error); };
+ function go(page) {
+   document.querySelectorAll(".page").forEach(el=>el.classList.toggle("active",el.id===page));
+   document.querySelectorAll(".nav button").forEach(el=>el.classList.toggle("active",el.dataset.page===page));
+   if (tg?.HapticFeedback) tg.HapticFeedback.selectionChanged();
+   window.scrollTo({top:0,behavior:"smooth"});
+ }
+ document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+ document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+ async function start() {
+   if (!tg || !tg.initData) {
+     loginText.textContent="Это приложение открывается внутри Telegram. Запусти его кнопкой Mini App в тестовом боте KYLE VPN.";
+     return;
+   }
+   tg.ready(); tg.expand();
+   try {
+     const response=await fetch("/api/miniapp/auth",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify({initData:tg.initData})});
+     const data=await response.json();
+     if(!response.ok) throw new Error(data.error||"Не удалось подтвердить Telegram");
+     const s=await fetch("/api/miniapp/session",{credentials:"same-origin",cache:"no-store"});
+     const session=await s.json();
+     if(!s.ok||!session.authenticated) throw new Error("Сессия не создана. Закрой и снова открой приложение.");
+     const u=session.user;
+     document.getElementById("firstName").textContent=u.first_name||"друг";
+     document.getElementById("telegramId").textContent=u.id;
+     document.getElementById("profileName").textContent=u.first_name||u.username||"Пользователь";
+     login.classList.add("hide"); shell.classList.remove("hide");
+     tg.MainButton?.hide();
+   } catch(e) {
+     loginText.textContent=e.message||"Ошибка входа. Попробуй открыть Mini App ещё раз.";
+     showMessage(loginText.textContent,true);
+   }
+ }
+ document.getElementById("retry").addEventListener("click",start);
+ start();
+})();
+</script>
+</body></html>
