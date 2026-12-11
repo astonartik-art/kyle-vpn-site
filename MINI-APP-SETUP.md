@@ -1,42 +1,45 @@
-# KYLE VPN Mini App — test setup
+# KYLE VPN Mini App — безопасный первый этап
 
-This is a test-only Mini App. The production bot and website `main` branch are not changed.
+Этот этап предназначен для подключения Mini App к действующему боту KYLE VPN **только в режиме просмотра**. Изменения находятся в отдельной ветке и Preview; сайт `main` не меняется. Бот не должен обновляться в Railway, пока изменения и переменные не будут проверены.
 
-## Implemented in this stage
-- `miniapp.html`: responsive Telegram Mini App shell.
-- Telegram Web App `initData` signature verification and signed HttpOnly session.
-- Vercel API proxy that authenticates the session before forwarding requests to the test bot.
-- Read-only account overview (subscription state, balance, rank, referral count, wheel availability).
-- Bonus transaction history.
-- Wheel spins use the existing test-bot `perform_wheel_spin` transaction and server-selected prize. The browser only animates the result returned by the bot.
+## Что доступно
+- Telegram Mini App с проверкой Telegram `initData` на сервере.
+- Защищённая сессия HttpOnly.
+- Просмотр профиля, статуса подписки, бонусного баланса, ранга и количества приглашённых пользователей.
+- Экран истории пока показывает пустое состояние: в текущей production-базе нет журнала бонусных операций.
+- Кнопки покупок, вращения колеса, активации пробного доступа, управления VPN и любые списания/начисления отключены.
 
-Purchases, trial activation, promo redemption, gifts, VPN configuration management, speed tests, and admin actions are not yet exposed in the Mini App. Do not claim those are available until their API routes are implemented and tested.
+Текущая production-логика рефералов начисляет +1 день подписки. Бонусы +10 ₽, колесо и другие новые механики подключаются отдельно после проверки.
 
-## Vercel Preview environment variables
-Set these in the Vercel website project for **Preview** only:
-- `TELEGRAM_BOT_TOKEN`: token of the test bot only.
-- `SESSION_SECRET`: a long random secret, e.g. generated locally with `openssl rand -hex 32`.
-- `RAILWAY_API_URL`: HTTPS public URL of the Railway test-bot service, without a route suffix.
-- `RAILWAY_API_SECRET`: a long random internal API secret.
+## Vercel — только Preview
+В настройках проекта сайта добавь переменные окружения для **Preview**:
+- `TELEGRAM_BOT_TOKEN`: токен действующего KYLE VPN Telegram-бота. Он используется только серверной функцией проверки подписи.
+- `SESSION_SECRET`: длинный случайный секрет.
+- `RAILWAY_API_URL`: HTTPS-домен действующего Railway-сервиса KYLE VPN, без пути.
+- `RAILWAY_API_SECRET`: новый длинный случайный секрет для связи Vercel ↔ Railway.
 
-Redeploy the Preview after changing variables. Never put secrets in frontend code, GitHub, or chat.
+Не вставляй секреты в код, GitHub или сообщения. Не используй эти значения в окружении Production сайта на этом этапе.
 
-## Railway test-bot service variables
-Set these in the Railway service that runs the **test bot**:
-- `MINIAPP_API_SECRET`: exactly the same secret value as Vercel `RAILWAY_API_SECRET`.
-- `WEBAPP_URL`: the complete Vercel Preview URL ending in `/miniapp.html`.
+Preview URL:
+`https://kyle-vpn-site-git-feature-mini-app-test-kyle-vpn.vercel.app/miniapp.html`
 
-The test bot now starts a private aiohttp API on `0.0.0.0:$PORT` alongside Telegram polling. In Railway, enable Public Networking / generate a domain for this same test service, then use its HTTPS domain as `RAILWAY_API_URL` in Vercel. Do not create a second service with a separate SQLite volume: the API must use the same test bot process and mounted database at `/app/data/kyle_vpn.db`.
+## Railway — действующий сервис
+Только после проверки PR и отдельного подтверждения обновления production:
+- `MINIAPP_API_SECRET`: то же значение, что и Vercel `RAILWAY_API_SECRET`.
+- `WEBAPP_URL`: полный Preview URL выше.
 
-## Telegram setup
-In BotFather, select the **test bot** and set its Web App domain to the exact Vercel Preview hostname (domain only, no scheme or path). Do not change the production bot's domain or menu. Once `WEBAPP_URL` is set in Railway and the test service redeploys, its bot menu displays the Mini App launch button.
+Ветка бота добавляет HTTP API на `0.0.0.0:$PORT`, использует уже существующую SQLite-базу и открывает только GET-маршруты:
+- `/miniapp/overview`
+- `/miniapp/history`
 
-## Security model
-- Browser sends Telegram `initData` only to the same-origin Vercel auth function.
-- Vercel verifies the Telegram signature and issues a signed HttpOnly session.
-- Vercel API routes validate that session and proxy requests server-to-server.
-- Railway API requires `X-Kyle-Internal-Token`; the shared secret is never sent to the browser.
-- Telegram user ID is taken from the verified session, not from client-supplied identity.
-- Wheel prize selection, cooldown checks, debits, and credits remain in the bot's SQLite transaction.
+Оба маршрута требуют заголовок `X-Kyle-Internal-Token`. API не предоставляет маршрутов покупки, вращения колеса, изменения баланса, подписки или VPN-конфигурации. Существующий Railway Volume не удалять и не пересоздавать.
 
-Keep the test and production bot tokens, database volumes, and API secrets separate.
+## Telegram
+Для открытия Mini App из бота после согласованного обновления потребуется указать домен Preview в настройках Web App через BotFather. До отдельного подтверждения не меняй настройки production-бота и не запускай деплой.
+
+## Модель безопасности
+- Браузер передаёт Telegram `initData` только серверной функции Vercel.
+- Vercel проверяет подпись Telegram и создаёт подписанную HttpOnly-сессию.
+- Vercel API берёт Telegram ID из проверенной сессии, а не из пользовательского запроса.
+- Vercel обращается к Railway сервер-сервер с общим секретом.
+- Railway сверяет секрет и отдаёт только данные для чтения.
