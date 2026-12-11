@@ -30,7 +30,7 @@ module.exports = async function handler(req, res) {
     const hash = params.get("hash");
     const dataCheckString = entries
       .filter(([key]) => key !== "hash")
-      .sort(([a], [b]) => a.localeCompare(b))
+      .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
       .map(([key, value]) => key + "=" + value)
       .join("\n");
 
